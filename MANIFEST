@@ -1,4 +1,4 @@
-# Files included in Gest_Linux_Pro release tarballs
+# Files of the Hub Réseau source tree (dev / native install). Releases: Flatpak only.
 VERSION
 LICENSE
 COPYRIGHT
@@ -16,5 +16,6 @@ Makefile
 MANIFEST
 core/
 ui/
+ui_kit/
 packaging/
 docs/
