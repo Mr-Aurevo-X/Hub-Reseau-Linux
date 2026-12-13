@@ -72,7 +72,7 @@ L'app-id `org.mraurevox.HubReseau` est cohérent partout : manifest, .desktop, m
 Chemins de release non-Flatpak encore présents (signalés, pas développés) :
 - `make dist` (tarball, nommé `Gest_Linux_Pro-<version>.tar.gz`) ;
 - `make deb` + `packaging/build-deb.sh` ;
-- l'install native `install.sh` / `uninstall.sh`, documentée dans le README comme méthode d'installation.
+- l'install native `install.sh` / `uninstall.sh`. Le README ne la présente plus comme méthode d'installation (seul `LANCER.sh` y figure, pour le dev), mais les scripts sont toujours là.
 
 À supprimer ou à rétrograder en « dev local uniquement ». `LANCER.sh` (dev) peut rester.
 
@@ -87,7 +87,13 @@ Chemins de release non-Flatpak encore présents (signalés, pas développés) :
 ### Cohérence
 - Version **1.3.6** identique : VERSION, metainfo (`<release version="1.3.6">`), README, release GitHub `v1.3.6` (assets `.flatpak`, raccourci, LEGAL).
 - **Le tag `v1.3.6` ne pointe pas sur `main`** : `main` a un commit de plus, mais il ne touche que le README.
-- Licence GPL-3.0-or-later cohérente : LICENSE, COPYRIGHT, SPDX, metainfo, README, LEGAL. Mais le **topic GitHub `polyform-noncommercial`** contredit la GPL.
+- **Licence et fichiers légaux alignés sur l'app Windows `Hub-Reseau`** (corrigé sur cette branche) :
+  - GPL-3.0-or-later partout : LICENSE (texte complet, identique à la référence), LICENSE.fr.md, NOTICE, COPYRIGHT, LEGAL.md, textes in-app `ui_kit/legal/`, SPDX de tous les `.py` et `.sh`, `project_license` du metainfo, badge du README ;
+  - PRIVACY.md, SECURITY.md, TERMS.md, TRADEMARK.md et THIRD_PARTY_NOTICES.md (psutil BSD-3-Clause) sont adaptés à l'app Linux : Flatpak, chemins XDG, appels réseau réels, vérif MAJ opt-in ;
+  - ces fichiers sont copiés dans le Flatpak ;
+  - aucune version Linux n'a été publiée sous PolyForm (vérifié dans l'historique), donc pas de clause « versions antérieures » ;
+  - README réécrit en anglais sur le modèle du README Windows.
+- **Topic GitHub `polyform-noncommercial`** : il contredit la GPL-3.0-or-later. Je n'ai rien changé sur GitHub, à retirer par le propriétaire du dépôt.
 - `Mr-Aurevo-X/linux-flatpak-releases` (lecture seule) :
   - son README présente l'app sous « Gest Linux Pro », avec un lien vers `Mr-Aurevo-X/Gest_Linux_Pro`, qui renvoie **404** ;
   - il contient `LEGAL-Gest-Linux-Pro.md` mais pas de `LEGAL-Hub-Reseau.md`, que `packaging/sync-public-readmes.sh` est censé y pousser.

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Publie le .flatpak Hub Réseau sur Mr-Aurevo-X/Hub-Reseau-Linux (tag vX.Y.Z).
 set -euo pipefail
 

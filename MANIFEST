@@ -1,8 +1,15 @@
 # Files of the Hub Réseau source tree (dev / native install). Releases: Flatpak only.
 VERSION
 LICENSE
+LICENSE.fr.md
+NOTICE
 COPYRIGHT
 LEGAL.md
+PRIVACY.md
+SECURITY.md
+TERMS.md
+THIRD_PARTY_NOTICES.md
+TRADEMARK.md
 README.md
 requirements.txt
 main.py

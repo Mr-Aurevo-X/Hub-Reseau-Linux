@@ -1,68 +1,41 @@
 # Hub Réseau
 
-> **WIP** — encore en développement.  
-> **WIP** — still in development.
+A local-first network hub for Linux:
+- adapters and traffic;
+- Wi-Fi, Bluetooth and live connections;
+- a workshop fleet;
+- a private LAN scan;
+- on-demand diagnostics;
+- NetworkManager VPN / WireGuard profiles.
 
-Hub réseau **local-first** pour Linux (GTK 4 / libadwaita).  
-Interfaces, trafic, parc d’atelier, scan LAN privé, diagnostic à la demande, VPN / WireGuard NetworkManager.
+Everything runs on your computer, and nothing goes on the network until you click.
 
-**1.3.6** — [releases](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases) · GPL-3.0-or-later · © 2026 Mr-Aurevo-X
+[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Reseau-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-informational?style=flat-square)
 
----
+> Work in progress: still in development.
 
-## Français
+## Features
 
-### Installer (Flatpak)
+- **Home**: host name, interfaces, default route, DNS (systemd stub vs upstream servers), Wi-Fi, VPN, fleet and last scan at a glance.
+- **Network**:
+  - adapters with live traffic;
+  - Wi-Fi (on/off, rescan, connect, forget);
+  - Bluetooth (on/off);
+  - the connection table (`ss`), with a local allowlist and CSV export.
+- **Fleet**: machines you enter yourself (name, address, declared OS, location, tags). TCP or ICMP probes on demand, CSV / JSON export and JSON import.
+- **Scan**: discovery of your **private** LAN only (neighbour table, optional ping of the local `/24`, common ports 22/80/443/3389/445). You can add the hosts found to the fleet.
+- **Diagnostic**: ping, DNS check, listening ports and traceroute / mtr to a target you choose, with a text export.
+- **VPN / proxy**: turn an existing NetworkManager VPN or WireGuard profile on or off, and see the proxy settings.
+- French and English interface, chosen in the app.
+- No account, no telemetry. No nmap, no Wake-on-LAN, no VPN profile creation.
 
-Prérequis : [Flatpak](https://flatpak.org/setup/) + runtime GNOME 49 (installé automatiquement depuis Flathub au premier `flatpak install`).
+## Install (Flatpak)
 
-```bash
-rm -f org.mraurevox.HubReseau.flatpak
-wget --no-continue -O org.mraurevox.HubReseau.flatpak \
-  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.6/org.mraurevox.HubReseau.flatpak
-flatpak install --user -y --reinstall ./org.mraurevox.HubReseau.flatpak
-wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.6/INSTALLER-RACCOURCI-FLATPAK.sh
-bash ./INSTALLER-RACCOURCI-FLATPAK.sh
-flatpak run org.mraurevox.HubReseau
-```
+Flatpak is the only release format. Get the bundle from [Releases](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/latest). The app is not on Flathub.
 
-### Installer (natif, clone)
-
-```bash
-bash install.sh --skip-deps
-hub-reseau
-```
-
-Dev sans installer : `bash LANCER.sh`
-
-### Ce que ça fait
-
-- Adaptateurs, route, DNS (stub systemd vs serveurs amont)
-- Wi-Fi / Bluetooth / table des connexions (`ss`)
-- Parc : machines que vous saisissez, sondes TCP / ICMP
-- Scan LAN **privé** (voisins, passerelle, MAC ; option ping /24)
-- Diagnostic à la demande (ping, DNS, traceroute / mtr)
-- VPN / WireGuard : activer ou couper un profil NetworkManager existant
-
-### Ce que ça ne fait pas
-
-Pas de nmap, pas de Wake-on-LAN, pas de création de profil VPN, pas de télémétrie, pas d’install automatique.  
-Pas de publication Flathub : le canal, c’est **cette** release GitHub.
-
-### Confidentialité
-
-Local-first. Données dans `~/.config/Mr-Aurevo-X/hubs/reseau/`.  
-Aucun appel réseau au démarrage par défaut : la vérif. des versions GitHub est désactivée, à activer dans Préférences. Scan / diag / parc : trafic seulement quand vous cliquez.  
-Texte : [LEGAL.md](LEGAL.md) — dans l’app : mentions légales du kit.
-
----
-
-## English
-
-Local-first Linux network hub (GTK 4 / libadwaita): adapters, fleet, private LAN scan, on-demand diagnostics, NetworkManager VPN / WireGuard up/down.
-
-### Install (Flatpak)
+You need [Flatpak](https://flatpak.org/setup/). The first install fetches the GNOME 49 runtime from Flathub.
 
 ```bash
 rm -f org.mraurevox.HubReseau.flatpak
@@ -75,32 +48,58 @@ bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 flatpak run org.mraurevox.HubReseau
 ```
 
-### Install (native clone)
+The app reads your network with your system's own tools (`ip`, `ss`, `nmcli`, `ping`, `bluetoothctl`, and `traceroute` or `mtr` if installed), through `flatpak-spawn --host`. This means the Flatpak can run commands on your system as your user. Each permission and its reason are listed in [`packaging/flatpak/org.mraurevox.HubReseau.yml`](packaging/flatpak/org.mraurevox.HubReseau.yml). Some actions ask for your password through `pkexec`.
+
+Uninstall: `flatpak uninstall --user --delete-data org.mraurevox.HubReseau`.
+
+## Privacy
+
+- No telemetry, no account, no analytics.
+- **No network connection at startup by default.** The GitHub update check is off. If you turn it on in **Preferences → Updates**, the app asks `api.github.com` for new releases at each start.
+- Diagnostic, Scan, Fleet probes and Wi-Fi / VPN actions use the network only when you click them, and only towards the targets you choose. The scan never leaves private ranges.
+- Settings, fleet and last scan stay in `~/.config/Mr-Aurevo-X/hubs/reseau/` (Flatpak: under `~/.var/app/org.mraurevox.HubReseau/`). Exports go to `~/Documents`.
+
+[PRIVACY.md](PRIVACY.md) lists every host and every file, and explains how to remove everything.
+
+## Build from source
+
+You need `flatpak` and `flatpak-builder`. The script installs the GNOME 49 runtime and SDK from Flathub if needed:
 
 ```bash
-bash install.sh --skip-deps
-hub-reseau
+bash packaging/build-flatpak.sh
+flatpak install --user -y --reinstall dist/org.mraurevox.HubReseau.flatpak
 ```
 
-Dev without install: `bash LANCER.sh`
+For development, you can run the app from the source tree and run the tests. This needs Python 3.10+, PyGObject, GTK 4, libadwaita and psutil from your distribution:
 
-No nmap, no WOL, no VPN profile creation, no telemetry, no auto-install.  
-Not on Flathub — GitHub Releases only.
+```bash
+bash LANCER.sh
+python3 -m pytest -q
+```
 
-Privacy: local-first. Data under `~/.config/Mr-Aurevo-X/hubs/reseau/`. No network call on startup by default: the GitHub version check is off (opt-in in Preferences). See [LEGAL.md](LEGAL.md).
+## Support the project
+
+If the app saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary and are not a license fee. They do not buy support, updates or any right; see [TERMS.md](TERMS.md).
+
+## Security
+
+Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Issues are welcome (bugs, ideas). Pull requests are not accepted.
+
+## License
+
+Hub Réseau is free software under the GNU General Public License, version 3 or later: GPL-3.0-or-later, see [LICENSE](LICENSE) (unofficial French summary: [LICENSE.fr.md](LICENSE.fr.md)). See also:
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party components;
+- [TRADEMARK.md](TRADEMARK.md) for the name and logo;
+- [TERMS.md](TERMS.md) for the terms of use.
+
+Hub Réseau is provided as is, without warranty of any kind.
+
+Copyright © 2026 Mr-Aurevo-X
 
 ---
 
-## Soutien (optionnel) / Support (optional)
-
-Si le boulot te plaît, un café — sinon profite.  
-If you like the work, a coffee — otherwise just enjoy it.
-
-[![Discord](https://img.shields.io/badge/Discord-Mr--Aurevo--X-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=050807)](https://discord.com/users/406891052516114442)
-
-Dons crypto : [liste complète sur le profil GitHub](https://github.com/Mr-Aurevo-X#user-content-support) (apps hub GTK : onglet **Soutien** / **Support** — copie locale).  
-Crypto donations: [full list on GitHub profile](https://github.com/Mr-Aurevo-X#user-content-support) (GTK hub apps: **Support** tab — copy addresses in-app).
-
----
-
-Copyright © 2026 Mr-Aurevo-X — GPL-3.0-or-later
+https://mr-aurevo-x.github.io

@@ -36,7 +36,7 @@ modules:
       - install -d ${FLATPAK_DEST}/share/hub-reseau
       - find core ui ui_kit -type d -name __pycache__ -prune -exec rm -rf {} +
       - find core ui ui_kit -type f -name '*.pyc' -delete
-      - cp -a main.py VERSION LICENSE COPYRIGHT LEGAL.md README.md requirements.txt core ui ui_kit ${FLATPAK_DEST}/share/hub-reseau/
+      - cp -a main.py VERSION LICENSE LICENSE.fr.md NOTICE COPYRIGHT LEGAL.md PRIVACY.md SECURITY.md TERMS.md THIRD_PARTY_NOTICES.md TRADEMARK.md README.md requirements.txt core ui ui_kit ${FLATPAK_DEST}/share/hub-reseau/
       - install -Dm755 packaging/flatpak/hub-reseau.in ${FLATPAK_DEST}/bin/hub-reseau
       - install -Dm644 packaging/flatpak/org.mraurevox.HubReseau.desktop
         ${FLATPAK_DEST}/share/applications/org.mraurevox.HubReseau.desktop

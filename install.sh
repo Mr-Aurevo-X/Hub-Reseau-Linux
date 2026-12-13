@@ -212,7 +212,8 @@ install_app_files() {
   else
     # Fallback sans rsync — conserve updates/
     find "${INSTALL_DIR}" -mindepth 1 -maxdepth 1 ! -name 'updates' -exec rm -rf {} +
-    for item in main.py VERSION LICENSE COPYRIGHT LEGAL.md README.md requirements.txt \
+    for item in main.py VERSION LICENSE LICENSE.fr.md NOTICE COPYRIGHT LEGAL.md README.md requirements.txt \
+                PRIVACY.md SECURITY.md TERMS.md THIRD_PARTY_NOTICES.md TRADEMARK.md \
                 LANCER.sh INSTALLER-RACCOURCI.sh INSTALLER-RACCOURCI-FLATPAK.sh \
                 Hub-Reseau.desktop install.sh uninstall.sh Makefile MANIFEST \
                 core ui ui_kit packaging; do
