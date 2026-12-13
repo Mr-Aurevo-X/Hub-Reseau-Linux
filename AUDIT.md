@@ -9,13 +9,13 @@ Branche `verif/linux-audit`, décembre 2026. Machine : CachyOS, Python 3.14, GTK
 | venv + `requirements.txt` | OK (`--system-site-packages`, PyGObject vient de la distro) |
 | `bash install.sh --skip-deps` (HOME isolé) | OK avec rsync ; **sans rsync : app non lançable** → corrigé |
 | `bash packaging/build-flatpak.sh` / `make flatpak` | OK, bundle `dist/org.mraurevox.HubReseau{,-1.3.6}.flatpak` ; `desktop-file-validate` et `appstreamcli validate` passent |
-| Tests | 112 existants + 33 ajoutés = **145 OK** |
+| Tests | 112 existants + 37 ajoutés = **149 OK** |
 | App native (Wayland) | les 6 écrans s'ouvrent et se remplissent : Accueil, Réseau (Adaptateurs / Wi-Fi / Connexions), Parc, Scan, Diagnostic, VPN / proxy |
 | App dans la sandbox Flatpak (permissions réduites) | les 6 écrans OK ; `nmcli`, `ip`, `ss`, `ping` via `flatpak-spawn --host` OK ; export vers `~/Documents` OK ; script de MAJ dans `~/.local/share/hub-reseau/updates` OK |
 | Diagnostic | ping, DNS, ports en écoute, export TXT OK ; cible `-f` refusée avec message |
 | Scan « voisins seuls » | OK, limité aux /24 privés locaux |
 | Sonde ICMP du Parc | **toujours « hors ligne » avant correctif** → corrigé, vérifiée sur la passerelle |
-| « 100 % local » | `strace -e connect` au lancement avec vérif MAJ désactivée : **aucune connexion INET** ; seules les actions explicites (diagnostic) ouvrent des sockets réseau |
+| « 100 % local » | `strace -e connect` au lancement, prefs sans la clé (nouveau défaut) : **aucune connexion INET**. Après opt-in : 1 seule connexion (GitHub). Seules les actions explicites (diagnostic, sondes) ouvrent sinon des sockets réseau |
 
 Non exercés (pour ne pas toucher la config réseau de l'hôte) : activer/couper un VPN, Wi-Fi on/off/connexion/oubli, Bluetooth on/off, ping /24 complet, pkexec. Ils sont couverts par des tests unitaires (argv exact, UUID validé).
 
@@ -26,6 +26,7 @@ Non exercés (pour ne pas toucher la config réseau de l'hôte) : activer/couper
 3. **Parsing `nmcli -t`** (`core/executil.split_terse`) : `\:` et `\\` n'étaient pas gérés. Un profil VPN/WireGuard ou un SSID contenant `:` disparaissait de la liste. L'oubli Wi-Fi passe maintenant par `connection delete id <nom>`.
 4. **`install.sh` sans rsync** : `ui_kit/` (et `INSTALLER-RACCOURCI-FLATPAK.sh`) n'étaient pas copiés, donc `ModuleNotFoundError` au lancement. Par ailleurs, `MANIFEST` ne listait pas `ui_kit/` et portait encore le nom « Gest_Linux_Pro ».
 5. **Permissions Flatpak** (voir plus bas) : réduites et commentées dans le manifest.
+6. **Vérif MAJ GitHub en opt-in** : `auto_update_on_startup` vaut `False` par défaut, aucun appel réseau au lancement. Test : `tests/test_update_opt_in.py`.
 
 Tests ajoutés (`tests/test_audit_hardening.py`) :
 - parsing des connexions/SSID échappés ;
@@ -63,7 +64,8 @@ L'app-id `org.mraurevox.HubReseau` est cohérent partout : manifest, .desktop, m
 
 ### Décisions produit (non modifiées)
 - **Runtime GNOME 49 en fin de vie** : Flathub l'indique comme EOL depuis octobre 2026. Les runtimes 50 et 51 sont disponibles. Passer à 51 (aligné sur les autres hubs ?) demande de rebuild, retester et mettre à jour le README (« runtime GNOME 49 »). Question posée à l'orchestrateur, restée sans réponse : on n'a rien changé.
-- **Vérif MAJ GitHub activée par défaut** (`auto_update_on_startup: True`) : défaut conservé, comme demandé. Elle est annoncée dans le README et LEGAL.md, mais la description GitHub dit « 100% local » : c'est vrai seulement si la vérif est coupée. Il faudrait ajuster la description (« local-first ») ou le défaut.
+- **Vérif MAJ GitHub : désormais opt-in** (décision utilisateur, corrigé sur cette branche). Désactivée au premier lancement et pour les prefs sans la clé ; la case reste dans Préférences ; la vérif tourne hors fil UI (timeout HTTP 15 s). README, metainfo, LEGAL, RGPD et notes publiques sont à jour.
+  Limite : un ancien `settings.json` réécrit par `save_settings` contient déjà `"auto_update_on_startup": true` sans que l'utilisateur l'ait choisi. Ce `true` explicite est conservé : il faudrait une migration pour le remettre à `false`.
 - **Scan limité au /24 de l'IP locale** : sur un réseau /23 (le cas ici : `192.168.129.2/23`, passerelle `192.168.128.1`), la passerelle et la moitié du LAN sont hors scan. C'est un choix de sécurité volontaire (`_MAX_PREFIX = 24`) ; on pourrait au moins inclure la passerelle par défaut.
 
 ### Releases (Flatpak uniquement)

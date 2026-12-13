@@ -53,7 +53,7 @@ Pas de publication Flathub : le canal, c’est **cette** release GitHub.
 ### Confidentialité
 
 Local-first. Données dans `~/.config/Mr-Aurevo-X/hubs/reseau/`.  
-Vérif. versions GitHub au démarrage (désactivable). Scan / diag / parc : trafic seulement quand vous cliquez.  
+Aucun appel réseau au démarrage par défaut : la vérif. des versions GitHub est désactivée, à activer dans Préférences. Scan / diag / parc : trafic seulement quand vous cliquez.  
 Texte : [LEGAL.md](LEGAL.md) — dans l’app : mentions légales du kit.
 
 ---
@@ -87,7 +87,7 @@ Dev without install: `bash LANCER.sh`
 No nmap, no WOL, no VPN profile creation, no telemetry, no auto-install.  
 Not on Flathub — GitHub Releases only.
 
-Privacy: local-first. Data under `~/.config/Mr-Aurevo-X/hubs/reseau/`. Startup GitHub version check (can be disabled). See [LEGAL.md](LEGAL.md).
+Privacy: local-first. Data under `~/.config/Mr-Aurevo-X/hubs/reseau/`. No network call on startup by default: the GitHub version check is off (opt-in in Preferences). See [LEGAL.md](LEGAL.md).
 
 ---
 

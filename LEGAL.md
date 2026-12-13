@@ -19,7 +19,7 @@ Le code source est un logiciel libre sous licence [GPL-3.0-or-later](LICENSE).
 Mr-Aurevo-X **ne collecte aucune donnée personnelle**. Pas de compte, pas de télémétrie, pas de publicité, pas de revente.
 
 - Stockage local : `~/.config/Mr-Aurevo-X/hubs/reseau/` (préférences, parc, dernier scan).
-- **Vérif. versions au démarrage** (Préférences, activée par défaut, désactivable) : GET `api.github.com/repos/Mr-Aurevo-X/Hub-Reseau-Linux/releases` (lecture seule). GitHub peut voir IP / User-Agent selon **sa** politique.
+- **Vérif. versions au démarrage** (Préférences, **désactivée par défaut**, à activer soi-même ; sans elle, aucun appel réseau au démarrage) : GET `api.github.com/repos/Mr-Aurevo-X/Hub-Reseau-Linux/releases` (lecture seule). GitHub peut voir IP / User-Agent selon **sa** politique.
 - **Connexions :** lecture locale de la table de sockets (`ss`). Adresses et ports restent sur votre disque. **Aucun envoi**, pas de reverse DNS, pas de réputation en ligne.
 - **Diag :** sur action uniquement (bouton Lancer), ping (défaut `1.1.1.1`), DNS (`github.com`, `flathub.org`) et traceroute / mtr depuis cette machine.
 - **Scan :** sur action, découverte du LAN **privé** (voisins `ip neigh` + ping `/24`, ports 22/80/443/3389/445). Pas de nmap, pas de sweep Internet.
@@ -52,7 +52,7 @@ Source code is free software under [GPL-3.0-or-later](LICENSE).
 Mr-Aurevo-X **collects no personal data**. No account, no telemetry, no ads, no resale.
 
 - Local storage: `~/.config/Mr-Aurevo-X/hubs/reseau/` (preferences, fleet, last scan)
-- **Startup version check** (Preferences, on by default, can be disabled): GET `api.github.com/repos/Mr-Aurevo-X/Hub-Reseau-Linux/releases` (read-only). GitHub may see IP / User-Agent under **its** policy.
+- **Startup version check** (Preferences, **off by default**, opt-in; without it, no network call on startup): GET `api.github.com/repos/Mr-Aurevo-X/Hub-Reseau-Linux/releases` (read-only). GitHub may see IP / User-Agent under **its** policy.
 - **Connections:** local read of this machine’s socket table (`ss`). No upload, no reverse DNS, no online reputation.
 - **Diag:** on action only (Run), ping (default `1.1.1.1`), DNS (`github.com`, `flathub.org`), and traceroute / mtr from this machine.
 - **Scan:** on action, **private** LAN discovery (`ip neigh` + `/24` ping, ports 22/80/443/3389/445). No nmap, no Internet sweep.

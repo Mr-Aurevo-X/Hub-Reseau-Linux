@@ -12,6 +12,11 @@
       création de profil VPN.
     </p>
     <p>
+      Aucune télémétrie et aucun appel réseau au démarrage par défaut : la
+      vérification des versions GitHub est désactivée et s’active dans les
+      Préférences.
+    </p>
+    <p>
       Le paquet Flatpak exécute l’interface dans le runtime GNOME et relaie
       les commandes système vers l’hôte (flatpak-spawn --host + pkexec).
     </p>

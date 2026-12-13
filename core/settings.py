@@ -12,7 +12,7 @@ from core.paths import settings_path
 DEFAULTS: dict[str, Any] = {
     "language": "fr",
     "language_chosen": False,
-    "auto_update_on_startup": True,
+    "auto_update_on_startup": False,  # opt-in: no network call on launch by default
     "connection_allowlist": [],
     "nav_groups_expanded": {},
 }
