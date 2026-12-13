@@ -1,4 +1,4 @@
-# Audit Linux — Hub Réseau 1.3.6
+# Audit Linux — Hub Réseau 1.3.6 (corrigé dans 1.3.7)
 
 Branche `verif/linux-audit`, décembre 2026. Machine : CachyOS, Python 3.14, GTK 4 / libadwaita 1.10 (hôte) ; Flatpak runtime GNOME 51 (49 au début de l’audit).
 

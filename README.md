@@ -40,10 +40,10 @@ You need [Flatpak](https://flatpak.org/setup/). The first install fetches the GN
 ```bash
 rm -f org.mraurevox.HubReseau.flatpak
 wget --no-continue -O org.mraurevox.HubReseau.flatpak \
-  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.6/org.mraurevox.HubReseau.flatpak
+  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.7/org.mraurevox.HubReseau.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.HubReseau.flatpak
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.6/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.7/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 flatpak run org.mraurevox.HubReseau
 ```

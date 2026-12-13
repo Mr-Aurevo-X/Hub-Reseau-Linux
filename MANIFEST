@@ -21,6 +21,7 @@ INSTALLER-RACCOURCI-FLATPAK.sh
 Hub-Reseau.desktop
 Makefile
 MANIFEST
+CHANGELOG.md
 core/
 ui/
 ui_kit/
