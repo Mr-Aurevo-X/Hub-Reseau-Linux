@@ -1,6 +1,6 @@
 # Audit Linux — Hub Réseau 1.3.6
 
-Branche `verif/linux-audit`, décembre 2026. Machine : CachyOS, Python 3.14, GTK 4 / libadwaita 1.10 (hôte) ; Flatpak runtime GNOME 49.
+Branche `verif/linux-audit`, décembre 2026. Machine : CachyOS, Python 3.14, GTK 4 / libadwaita 1.10 (hôte) ; Flatpak runtime GNOME 51 (49 au début de l’audit).
 
 ## Vérifié en lançant
 
@@ -63,7 +63,7 @@ L'app-id `org.mraurevox.HubReseau` est cohérent partout : manifest, .desktop, m
 ## Reste à faire / à décider
 
 ### Décisions produit (non modifiées)
-- **Runtime GNOME 49 en fin de vie** : Flathub l'indique comme EOL depuis octobre 2026. Les runtimes 50 et 51 sont disponibles. Passer à 51 (aligné sur les autres hubs ?) demande de rebuild, retester et mettre à jour le README (« runtime GNOME 49 »). Question posée à l'orchestrateur, restée sans réponse : on n'a rien changé.
+- **Runtime GNOME** : passé de 49 (fin de vie) à **51** sur cette branche, à la demande de l’utilisateur ; vérifié dans la sandbox (Python 3.14, GTK 4.24, libadwaita 1.10 : thème, Parc ICMP, Diagnostic, VPN, ss).
 - **Vérif MAJ GitHub : désormais opt-in** (décision utilisateur, corrigé sur cette branche). Désactivée au premier lancement et pour les prefs sans la clé ; la case reste dans Préférences ; la vérif tourne hors fil UI (timeout HTTP 15 s). README, metainfo, LEGAL, RGPD et notes publiques sont à jour.
   Limite : un ancien `settings.json` réécrit par `save_settings` contient déjà `"auto_update_on_startup": true` sans que l'utilisateur l'ait choisi. Ce `true` explicite est conservé : il faudrait une migration pour le remettre à `false`.
 - **Scan limité au /24 de l'IP locale** : sur un réseau /23 (le cas ici : `192.168.129.2/23`, passerelle `192.168.128.1`), la passerelle et la moitié du LAN sont hors scan. C'est un choix de sécurité volontaire (`_MAX_PREFIX = 24`) ; on pourrait au moins inclure la passerelle par défaut.

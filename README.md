@@ -35,7 +35,7 @@ Everything runs on your computer, and nothing goes on the network until you clic
 
 Flatpak is the only release format. Get the bundle from [Releases](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/latest). The app is not on Flathub.
 
-You need [Flatpak](https://flatpak.org/setup/). The first install fetches the GNOME 49 runtime from Flathub.
+You need [Flatpak](https://flatpak.org/setup/). The first install fetches the GNOME 51 runtime from Flathub.
 
 ```bash
 rm -f org.mraurevox.HubReseau.flatpak
@@ -63,7 +63,7 @@ Uninstall: `flatpak uninstall --user --delete-data org.mraurevox.HubReseau`.
 
 ## Build from source
 
-You need `flatpak` and `flatpak-builder`. The script installs the GNOME 49 runtime and SDK from Flathub if needed:
+You need `flatpak` and `flatpak-builder`. The script installs the GNOME 51 runtime and SDK from Flathub if needed:
 
 ```bash
 bash packaging/build-flatpak.sh
