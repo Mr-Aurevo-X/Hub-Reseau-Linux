@@ -4,20 +4,22 @@ runtime-version: "49"
 sdk: org.gnome.Sdk
 command: hub-reseau
 finish-args:
+  # GTK display
   - --share=ipc
-  - --share=network
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
-  - --filesystem=host
-  - --filesystem=xdg-config/hub-reseau:create
-  - --filesystem=xdg-data/hub-reseau:create
+  # TCP probes (Parc, scan ports), DNS checks of the Diagnostic page and the
+  # optional GitHub release check. Nothing is sent on launch when the check is off.
+  - --share=network
+  # Host tools (ip, ss, nmcli, ping, traceroute/mtr, bluetoothctl, pkexec) run
+  # through `flatpak-spawn --host`: this is a sandbox escape by design and the
+  # reason this app is not meant for Flathub.
   - --talk-name=org.freedesktop.Flatpak
-  - --talk-name=org.freedesktop.Notifications
-  - --system-talk-name=org.freedesktop.PolicyKit1
-  - --system-talk-name=org.freedesktop.systemd1
-  - --socket=system-bus
-  - --socket=session-bus
+  # CSV / JSON / TXT exports land in ~/Documents.
+  - --filesystem=xdg-documents
+  # Update scripts + legal copy, shared with the host-side terminal.
+  - --filesystem=xdg-data/hub-reseau:create
 modules:
   - name: python3-psutil
     buildsystem: simple
