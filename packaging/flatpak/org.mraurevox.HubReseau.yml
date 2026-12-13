@@ -20,6 +20,8 @@ finish-args:
   - --filesystem=xdg-documents
   # Update scripts + legal copy, shared with the host-side terminal.
   - --filesystem=xdg-data/hub-reseau:create
+  # Theme chosen in Settings (ui_kit writes ~/.config/hub-reseau/theme.json).
+  - --filesystem=xdg-config/hub-reseau:create
 modules:
   - name: python3-psutil
     buildsystem: simple

@@ -39,7 +39,7 @@ Tests ajoutés (`tests/test_audit_hardening.py`) :
 
 ## Manifest Flatpak
 
-Les `finish-args` sont passés de 14 à 8, avec une justification commentée pour chacun.
+Les `finish-args` sont passés de 14 à 9, avec une justification commentée pour chacun.
 
 | Gardé | Pourquoi |
 | --- | --- |
@@ -48,10 +48,10 @@ Les `finish-args` sont passés de 14 à 8, avec une justification commentée pou
 | `--talk-name=org.freedesktop.Flatpak` | `flatpak-spawn --host` pour `ip`, `ss`, `nmcli`, `ping`, `traceroute`/`mtr`, `bluetoothctl`, `pkexec`. **C'est une sortie de sandbox par conception** : l'app a de fait les droits de l'utilisateur sur l'hôte. |
 | `--filesystem=xdg-documents` | exports CSV / JSON / TXT |
 | `--filesystem=xdg-data/hub-reseau:create` | scripts de MAJ exécutés côté hôte + copie de LEGAL.md |
+| `--filesystem=xdg-config/hub-reseau:create` | thème choisi dans Réglages (`ui_kit` écrit `~/.config/hub-reseau/theme.json`) |
 
 Retirés :
 - `--filesystem=host` ;
-- `xdg-config/hub-reseau` (la config vit dans `~/.var/app/…`) ;
 - `org.freedesktop.Notifications` (aucune notification) ;
 - `PolicyKit1` et `systemd1` (pkexec tourne sur l'hôte) ;
 - `--socket=system-bus` et `--socket=session-bus` (bus non filtrés ; l'app ne parle jamais D-Bus directement).
