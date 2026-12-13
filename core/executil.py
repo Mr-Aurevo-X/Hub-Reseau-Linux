@@ -67,6 +67,24 @@ def run_pkexec(
     return run(cmd, timeout=timeout)
 
 
+def split_terse(line: str) -> list[str]:
+    """Split one ``nmcli -t`` line: ``:`` separates fields, ``\\:`` / ``\\\\`` are escapes."""
+    fields: list[str] = []
+    buf: list[str] = []
+    chars = iter(line or "")
+    for ch in chars:
+        if ch == "\\":
+            nxt = next(chars, "")
+            buf.append(nxt if nxt else ch)
+        elif ch == ":":
+            fields.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    fields.append("".join(buf))
+    return fields
+
+
 def check_ok(
     completed: subprocess.CompletedProcess[str],
     *,

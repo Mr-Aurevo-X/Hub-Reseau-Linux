@@ -8,7 +8,7 @@ import re
 import subprocess
 from typing import Any
 
-from core import host
+from core import executil, host
 
 _WIFI_ON = frozenset({"enabled", "on", "yes", "activé", "active"})
 _WIFI_HW_ABSENT = frozenset({"", "missing", "unavailable", "absent"})
@@ -74,7 +74,7 @@ def wifi_status() -> dict[str, Any]:
         if enabled:
             lst = _run(["nmcli", "-t", "-f", "ACTIVE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list"])
             for line in (lst.stdout or "").splitlines():
-                parts = line.split(":")
+                parts = executil.split_terse(line)
                 if len(parts) < 3:
                     continue
                 connections.append(
@@ -156,14 +156,14 @@ def wifi_forget(ssid: str) -> None:
     lst = _run(["nmcli", "-t", "-f", "NAME,TYPE", "connection", "show"])
     targets: list[str] = []
     for line in (lst.stdout or "").splitlines():
-        parts = line.split(":")
+        parts = executil.split_terse(line)
         if len(parts) >= 2 and parts[1] == "802-11-wireless" and parts[0] == name:
             targets.append(parts[0])
     if not targets:
         # Try delete by id == ssid anyway
         targets = [name]
     for conn in targets:
-        completed = _run(["nmcli", "connection", "delete", conn], timeout=30.0)
+        completed = _run(["nmcli", "connection", "delete", "id", conn], timeout=30.0)
         if completed.returncode != 0:
             raise NetworkCtlError(
                 (completed.stderr or completed.stdout or f"échec oubli {conn}").strip()

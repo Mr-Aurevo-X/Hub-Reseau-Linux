@@ -41,7 +41,7 @@ def parse_connections(text: str) -> list[VpnConnection]:
     rows: list[VpnConnection] = []
     seen: set[str] = set()
     for line in (text or "").splitlines():
-        parts = line.split(":")
+        parts = executil.split_terse(line)
         if len(parts) < 5:
             continue
         name, uuid, kind, device, active = parts[0], parts[1], parts[2], parts[3], parts[4]

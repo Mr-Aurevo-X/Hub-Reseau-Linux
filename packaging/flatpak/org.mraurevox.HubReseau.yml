@@ -1,23 +1,27 @@
 app-id: org.mraurevox.HubReseau
 runtime: org.gnome.Platform
-runtime-version: "49"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 command: hub-reseau
 finish-args:
+  # GTK display
   - --share=ipc
-  - --share=network
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
-  - --filesystem=host
-  - --filesystem=xdg-config/hub-reseau:create
-  - --filesystem=xdg-data/hub-reseau:create
+  # TCP probes (Parc, scan ports), DNS checks of the Diagnostic page and the
+  # optional GitHub release check. Nothing is sent on launch when the check is off.
+  - --share=network
+  # Host tools (ip, ss, nmcli, ping, traceroute/mtr, bluetoothctl, pkexec) run
+  # through `flatpak-spawn --host`: this is a sandbox escape by design and the
+  # reason this app is not meant for Flathub.
   - --talk-name=org.freedesktop.Flatpak
-  - --talk-name=org.freedesktop.Notifications
-  - --system-talk-name=org.freedesktop.PolicyKit1
-  - --system-talk-name=org.freedesktop.systemd1
-  - --socket=system-bus
-  - --socket=session-bus
+  # CSV / JSON / TXT exports land in ~/Documents.
+  - --filesystem=xdg-documents
+  # Update scripts + legal copy, shared with the host-side terminal.
+  - --filesystem=xdg-data/hub-reseau:create
+  # Theme chosen in Settings (ui_kit writes ~/.config/hub-reseau/theme.json).
+  - --filesystem=xdg-config/hub-reseau:create
 modules:
   - name: python3-psutil
     buildsystem: simple
@@ -32,7 +36,7 @@ modules:
       - install -d ${FLATPAK_DEST}/share/hub-reseau
       - find core ui ui_kit -type d -name __pycache__ -prune -exec rm -rf {} +
       - find core ui ui_kit -type f -name '*.pyc' -delete
-      - cp -a main.py VERSION LICENSE COPYRIGHT LEGAL.md README.md requirements.txt core ui ui_kit ${FLATPAK_DEST}/share/hub-reseau/
+      - cp -a main.py VERSION LICENSE LICENSE.fr.md NOTICE COPYRIGHT LEGAL.md PRIVACY.md SECURITY.md TERMS.md THIRD_PARTY_NOTICES.md TRADEMARK.md README.md requirements.txt core ui ui_kit ${FLATPAK_DEST}/share/hub-reseau/
       - install -Dm755 packaging/flatpak/hub-reseau.in ${FLATPAK_DEST}/bin/hub-reseau
       - install -Dm644 packaging/flatpak/org.mraurevox.HubReseau.desktop
         ${FLATPAK_DEST}/share/applications/org.mraurevox.HubReseau.desktop

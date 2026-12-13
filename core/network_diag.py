@@ -3,11 +3,39 @@
 
 from __future__ import annotations
 
+import ipaddress
+import re
 import socket
 import time
 from pathlib import Path
 
 from core import host, i18n
+
+DEFAULT_TARGET = "1.1.1.1"
+_HOSTNAME = re.compile(
+    r"^(?=.{1,253}$)[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.?$"
+)
+
+
+class DiagError(ValueError):
+    """User-supplied diagnostic target is not an IP address or host name."""
+
+
+def validate_target(raw: str | None) -> str:
+    """Return a safe ping/traceroute target or raise ``DiagError``.
+
+    The value is typed by the user; it must never be read as a command-line
+    option (``-f``, ``--help``…) nor carry shell metacharacters.
+    """
+    text = (raw or "").strip() or DEFAULT_TARGET
+    try:
+        return str(ipaddress.ip_address(text))
+    except ValueError:
+        pass
+    if _HOSTNAME.fullmatch(text):
+        return text
+    raise DiagError(i18n.t("diag_bad_target"))
 
 
 def quick_report(host_name: str = "1.1.1.1") -> list[str]:
@@ -17,11 +45,11 @@ def quick_report(host_name: str = "1.1.1.1") -> list[str]:
     except OSError as exc:
         lines.append(i18n.t("diag_hostname", name=str(exc)))
 
-    target = (host_name or "1.1.1.1").strip() or "1.1.1.1"
+    target = validate_target(host_name)
     if host.which("ping"):
         try:
             out = host.run(
-                ["ping", "-c", "1", "-W", "2", target],
+                ["ping", "-c", "1", "-W", "2", "--", target],
                 capture_output=True,
                 text=True,
                 timeout=5,
@@ -47,7 +75,7 @@ def quick_report(host_name: str = "1.1.1.1") -> list[str]:
 
 
 def traceroute_lines(host_name: str) -> list[str]:
-    target = (host_name or "1.1.1.1").strip() or "1.1.1.1"
+    target = validate_target(host_name)
     missing = [i18n.t("diag_trace_missing")]
     if host.which("mtr"):
         cmd = ["mtr", "-n", "-r", "-c", "1", "--", target]
