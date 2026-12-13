@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from core import executil, lan_scan, network_ctl, network_diag, vpn_ctl
+from core import executil, fleet, lan_scan, network_ctl, network_diag, vpn_ctl
 
 _ROOT = Path(__file__).resolve().parents[1]
 
@@ -195,3 +195,32 @@ def test_install_fallback_copies_every_runtime_package() -> None:
 def test_manifest_lists_ui_kit() -> None:
     lines = (_ROOT / "MANIFEST").read_text(encoding="utf-8").split()
     assert "ui_kit/" in lines
+
+
+# --- ICMP probe (Parc + scan ping sweep) --------------------------------------
+
+
+def test_probe_icmp_success_is_online() -> None:
+    calls: list[list[str]] = []
+
+    def ok(cmd: list[str], **_kw: object) -> subprocess.CompletedProcess[str]:
+        calls.append(list(cmd))
+        return subprocess.CompletedProcess(cmd, 0, stdout="1 received", stderr="")
+
+    result = fleet.probe_icmp("192.168.1.1", runner=ok)
+    assert result["online"] is True
+    assert result["error"] == ""
+    assert calls[0][-2:] == ["--", "192.168.1.1"]
+
+
+def test_probe_icmp_failure_and_missing_returncode_are_offline() -> None:
+    def fail(cmd: list[str], **_kw: object) -> subprocess.CompletedProcess[str]:
+        return subprocess.CompletedProcess(cmd, 1, stdout="0 received", stderr="")
+
+    class NoCode:
+        stdout = ""
+        stderr = ""
+        returncode = None
+
+    assert fleet.probe_icmp("192.168.1.1", runner=fail)["online"] is False
+    assert fleet.probe_icmp("192.168.1.1", runner=lambda *_a, **_k: NoCode())["online"] is False

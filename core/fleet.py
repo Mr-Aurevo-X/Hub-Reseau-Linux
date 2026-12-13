@@ -302,7 +302,7 @@ def probe_icmp(
     runner: PingRunner | None = None,
 ) -> dict[str, Any]:
     run = runner or host.run
-    cmd = ["ping", "-c", "1", "-W", str(max(int(timeout), 1)), address]
+    cmd = ["ping", "-c", "1", "-W", str(max(int(timeout), 1)), "--", address]
     try:
         completed = run(cmd, check=False, capture_output=True, text=True, timeout=timeout + 1.5)
     except (OSError, TimeoutError) as exc:
@@ -314,7 +314,8 @@ def probe_icmp(
             "fallback": False,
         }
     out = f"{getattr(completed, 'stdout', '')}\n{getattr(completed, 'stderr', '')}"
-    code = int(getattr(completed, "returncode", 1) or 1)
+    raw_code = getattr(completed, "returncode", None)
+    code = 1 if raw_code is None else int(raw_code)
     if code == 0:
         return {"online": True, "method": "icmp", "error": "", "at": _stamp(), "fallback": False}
     return {
