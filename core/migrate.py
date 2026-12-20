@@ -45,6 +45,7 @@ def _copy_fleet_from_gest() -> None:
     if dest.is_file():
         return
     base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    # "gest-linux-pro" = ancien nom de l'app (Gest Linux Pro) : gardé pour migrer la config des anciens utilisateurs.
     for src in (base / "gest-linux-pro" / "fleet.json", base / "hub-reseau" / "fleet.json"):
         if src.is_file():
             try:
