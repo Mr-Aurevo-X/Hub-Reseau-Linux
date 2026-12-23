@@ -37,6 +37,7 @@ def test_explicit_opt_in_is_kept(cfg: Path) -> None:
 
 
 def test_startup_check_makes_no_call_unless_opted_in(cfg: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("gi")
     from ui import main_window
 
     calls: list[str] = []

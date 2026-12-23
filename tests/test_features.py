@@ -118,6 +118,7 @@ def test_vpn_page_registered() -> None:
 
 
 def test_vpn_page_module_toggles_profiles() -> None:
+    pytest.importorskip("gi")
     from ui.pages import vpn_page
 
     assert callable(vpn_page.build)
