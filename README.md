@@ -10,7 +10,7 @@ A local-first network hub for Linux:
 
 Everything runs on your computer, and nothing goes on the network until you click.
 
-[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Hub-Reseau-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MrAurevo/Hub-Reseau-Linux?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/Hub-Reseau-Linux/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-informational?style=flat-square)
 
@@ -41,17 +41,17 @@ Everything runs on your computer, and nothing goes on the network until you clic
 
 ## Install (Flatpak)
 
-Flatpak is the only release format. Get the bundle from [Releases](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/latest). The app is not on Flathub.
+Flatpak is the only release format. Get the bundle from [Releases](https://github.com/MrAurevo/Hub-Reseau-Linux/releases/latest). The app is not on Flathub.
 
 You need [Flatpak](https://flatpak.org/setup/). The first install fetches the GNOME 51 runtime from Flathub.
 
 ```bash
 rm -f org.mraurevox.HubReseau.flatpak
 wget --no-continue -O org.mraurevox.HubReseau.flatpak \
-  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.8/org.mraurevox.HubReseau.flatpak
+  https://github.com/MrAurevo/Hub-Reseau-Linux/releases/download/v1.3.8/org.mraurevox.HubReseau.flatpak
 flatpak install --user -y --reinstall ./org.mraurevox.HubReseau.flatpak
 wget --no-continue -O INSTALLER-RACCOURCI-FLATPAK.sh \
-  https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases/download/v1.3.8/INSTALLER-RACCOURCI-FLATPAK.sh
+  https://github.com/MrAurevo/Hub-Reseau-Linux/releases/download/v1.3.8/INSTALLER-RACCOURCI-FLATPAK.sh
 bash ./INSTALLER-RACCOURCI-FLATPAK.sh
 flatpak run org.mraurevox.HubReseau
 ```
@@ -87,7 +87,7 @@ python3 -m pytest -q
 
 ## Support the project
 
-If the app saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary and are not a license fee. They do not buy support, updates or any right; see [TERMS.md](TERMS.md).
+If the app saves you time, you can support the author: https://mraurevo.com/#support. Donations are voluntary and are not a license fee. They do not buy support, updates or any right; see [TERMS.md](TERMS.md).
 
 ## Security
 
@@ -110,4 +110,4 @@ Copyright © 2026 Mr-Aurevo-X
 
 ---
 
-https://mr-aurevo-x.github.io
+https://mraurevo.com
