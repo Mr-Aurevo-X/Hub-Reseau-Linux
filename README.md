@@ -16,6 +16,14 @@ Everything runs on your computer, and nothing goes on the network until you clic
 
 > Work in progress: still in development.
 
+![Hub Réseau: home page](docs/screenshots/home.png)
+
+*Home page. Example screenshot: all the data shown is made up, nothing in it is real.*
+
+![Hub Réseau: fleet page](docs/screenshots/fleet.png)
+
+*Fleet page. Example screenshot: all the data shown is made up, nothing in it is real.*
+
 ## Features
 
 - **Home**: host name, interfaces, default route, DNS (systemd stub vs upstream servers), Wi-Fi, VPN, fleet and last scan at a glance.
