@@ -97,6 +97,13 @@ Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 Issues are welcome (bugs, ideas). Pull requests are not accepted.
 
+## Disclaimer
+
+> [!IMPORTANT]
+> **Provided as is, without warranty of any kind.** You use it at your own risk. To the extent permitted by law, the author is not liable for any damage or loss of data.
+>
+> **The only official downloads are the [releases of this repository](https://github.com/MrAurevo/Hub-Reseau-Linux/releases).** The author is not responsible for copies, modified versions or downloads offered anywhere else.
+
 ## License
 
 Hub Réseau is free software under the GNU General Public License, version 3 or later: GPL-3.0-or-later, see [LICENSE](LICENSE) (unofficial French summary: [LICENSE.fr.md](LICENSE.fr.md)). See also:
@@ -104,7 +111,6 @@ Hub Réseau is free software under the GNU General Public License, version 3 or 
 - [TRADEMARK.md](TRADEMARK.md) for the name and logo;
 - [TERMS.md](TERMS.md) for the terms of use.
 
-Hub Réseau is provided as is, without warranty of any kind.
 
 Copyright © 2026 Mr-Aurevo-X
 
