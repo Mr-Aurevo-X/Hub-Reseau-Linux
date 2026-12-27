@@ -5,4 +5,4 @@
 - Natif : `bash install.sh --skip-deps` → lanceur `hub-reseau`
 
 **Canal :** [Hub-Reseau-Linux/releases](https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases).  
-Pas de Flathub, pas de hub `linux-releases` / `linux-flatpak-releases`, pas de tarball Gest.
+Pas de Flathub, pas de tarball.

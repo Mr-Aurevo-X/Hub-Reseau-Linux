@@ -3,6 +3,11 @@
 All notable changes to Hub Réseau for Linux. Releases: Flatpak only, on
 <https://github.com/Mr-Aurevo-X/Hub-Reseau-Linux/releases>.
 
+## Unreleased
+
+- Update check: keeps working after the repository moves from `Mr-Aurevo-X` to `MrAurevo`. Links under these two owners only are accepted, and the redirect GitHub sends after the move is followed.
+- Removed the old tarball update channel and its packaging files: the app never used them and their repository no longer exists.
+
 ## 1.3.7 — 2026-12-13
 
 Audit release (see `AUDIT.md`).

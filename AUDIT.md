@@ -97,7 +97,7 @@ Chemins de release non-Flatpak encore présents (signalés, pas développés) :
 - `Mr-Aurevo-X/linux-flatpak-releases` (lecture seule) :
   - son README présente l'app sous « Gest Linux Pro », avec un lien vers `Mr-Aurevo-X/Gest_Linux_Pro`, qui renvoie **404** ;
   - il contient `LEGAL-Gest-Linux-Pro.md` mais pas de `LEGAL-Hub-Reseau.md`, que `packaging/sync-public-readmes.sh` est censé y pousser.
-- `packaging/public-readme-*.md.in` pointent vers `Mr-Aurevo-X/Hub-Reseau` (un autre dépôt, qui existe) sous le libellé « Gest_Linux_Pro ».
+- ~~`packaging/public-readme-*.md.in` et `sync-public-readmes.sh`~~ : visaient un dépôt qui n'existe plus, supprimés le 2026-12-27.
 - `Makefile` : `APP_NAME := Gest_Linux_Pro`.
 - `docs/superpowers/` décrit « Gest v2 » (paquets pacman/apt, console de jobs), ce qui n'est pas le périmètre de cette app. Doc périmée.
 - `graphify-out/` (1,1 Mo, artefact d'outil) est versionné.

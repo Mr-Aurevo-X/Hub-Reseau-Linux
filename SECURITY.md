@@ -40,8 +40,8 @@ Out of scope:
 - **Elevation**: `pkexec` is used for two fixed commands only. One is `ss -H -tuanp` (the admin view of connections). The other is `nmcli connection up|down uuid <UUID>`, as a fallback when NetworkManager refuses without it. Nothing else runs as root.
 - **Private ranges only**: the scan is limited to private IPv4 ranges, at most one `/24` per local address (`core/lan_scan.clamp_network`).
 - **Updates**:
-  - only HTTPS to `api.github.com` / `github.com` paths of this repository and GitHub's release servers, with no credentials and no other port (`core/updater._require_allowed_url`);
-  - redirects are checked against the same list and plain HTTP is refused;
+  - only HTTPS to `api.github.com` / `github.com` paths of this repository (owner `Mr-Aurevo-X` or `MrAurevo`) and GitHub's release servers, with no credentials and no other port (`core/updater._require_allowed_url`);
+  - redirects are checked against the same list, plus the address GitHub gives to a transferred repository (`api.github.com/repositories/<number>/releases`), and plain HTTP is refused;
   - versions must be `X.Y.Z`, and texts written into the terminal script are shell-quoted;
   - nothing is installed without your confirmation in a visible terminal.
 - **Flatpak sandbox**: the app needs host tools (`ip`, `ss`, `nmcli`, `ping`, `pkexec`), so it has `--talk-name=org.freedesktop.Flatpak` and uses `flatpak-spawn --host`. This is a **sandbox escape by design**: the app can do what your user can do on the host. Its file access is limited to `~/Documents`, `~/.config/hub-reseau` and `~/.local/share/hub-reseau`, and it has no direct D-Bus access. The full list, with a reason for each, is in `packaging/flatpak/org.mraurevox.HubReseau.yml`.

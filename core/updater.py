@@ -19,9 +19,11 @@ from core import host
 
 log = logging.getLogger("hub_reseau.updater")
 
-Channel = Literal["flatpak", "native"]
-
-HUB_REPO = "Mr-Aurevo-X/Hub-Reseau-Linux"
+# Owners of the public repository, before and after its transfer. GitHub answers the old
+# API address with a redirect, so the first one stays the address we query.
+GITHUB_OWNERS = ("Mr-Aurevo-X", "MrAurevo")
+REPO_NAME = "Hub-Reseau-Linux"
+HUB_REPO = f"{GITHUB_OWNERS[0]}/{REPO_NAME}"
 GEST_REPO = HUB_REPO
 FLATPAK_RELEASES_API = f"https://api.github.com/repos/{HUB_REPO}/releases"
 FLATPAK_RELEASES_LATEST_API = f"{FLATPAK_RELEASES_API}/latest"
@@ -37,8 +39,6 @@ SHORTCUT_DIRECT = (
     f"https://github.com/{HUB_REPO}/releases/download/"
     "v{version}/" + SHORTCUT_ASSET
 )
-
-NATIVE_INSTALL_HINT = "bash install.sh --skip-deps"
 
 APP_ID = "org.mraurevox.HubReseau"
 TAG_PREFIX = "v"
@@ -64,9 +64,9 @@ _ALLOWED_API_URLS = frozenset(
     }
 )
 _TRANSIENT_HTTP = frozenset({502, 503, 504})
-_ALLOWED_GITHUB_PATH_PREFIXES = (
-    f"/repos/{HUB_REPO}/",
-    f"/{HUB_REPO}/",
+# Where api.github.com redirects a transferred repository. Only as a redirect target.
+_MOVED_RELEASES_RE = re.compile(
+    r"https://api\.github\.com/repositories/[0-9]+/releases(?:/latest)?(?:\?per_page=[0-9]+)?"
 )
 _CDN_HOSTS = frozenset(
     {
@@ -81,6 +81,18 @@ _MAX_BUNDLE_BYTES = 80 * 1024 * 1024
 
 class UpdateError(Exception):
     """Raised when download or install fails after an update was offered."""
+
+
+def _is_our_repo(host: str, path: str) -> bool:
+    """True for a path below our repository, under one of its two owners."""
+    parts = urllib.parse.unquote(path).split("/")[1:]
+    if host == "api.github.com" and parts[0] == "repos":
+        parts = parts[1:]
+    elif host != "github.com":
+        return False
+    if len(parts) < 3 or ".." in parts:
+        return False
+    return parts[0].lower() in {owner.lower() for owner in GITHUB_OWNERS} and parts[1] == REPO_NAME
 
 
 def _require_allowed_url(url: str, *, kind: Literal["api", "download", "any"] = "any") -> str:
@@ -103,9 +115,7 @@ def _require_allowed_url(url: str, *, kind: Literal["api", "download", "any"] = 
     if kind == "api":
         raise UpdateError("API de mise à jour non autorisée")
 
-    github_ok = host in {"github.com", "api.github.com"} and any(
-        path.startswith(prefix) for prefix in _ALLOWED_GITHUB_PATH_PREFIXES
-    )
+    github_ok = _is_our_repo(host, path)
     if kind == "download":
         if github_ok:
             return text
@@ -131,7 +141,9 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         headers: Any,
         newurl: str,
     ) -> urllib.request.Request | None:
-        _require_allowed_url(str(newurl), kind="any")
+        moved = req.full_url in _ALLOWED_API_URLS and _MOVED_RELEASES_RE.fullmatch(str(newurl))
+        if not moved:
+            _require_allowed_url(str(newurl), kind="any")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -148,11 +160,6 @@ def _opener() -> urllib.request.OpenerDirector:
         _SafeRedirectHandler(),
         urllib.request.HTTPSHandler(context=_ssl_context()),
     )
-
-
-def update_channel() -> Channel:
-    """Public channel is Flatpak only. Native tar.gz is no longer shipped."""
-    return "flatpak"
 
 
 def local_version() -> str:
@@ -206,21 +213,17 @@ def updates_dir() -> Path:
     return path
 
 
-def public_download_url(version: str, channel: Channel | None = None) -> str:
-    _ = channel or update_channel()
+def public_download_url(version: str) -> str:
     return FLATPAK_DIRECT.format(version=version)
 
 
-def restart_hint(channel: Channel | None = None) -> str:
-    ch = channel or update_channel()
-    if ch == "flatpak":
-        return f"flatpak run {APP_ID}"
-    return "hub-reseau"
+def restart_hint() -> str:
+    return f"flatpak run {APP_ID}"
 
 
 def flatpak_install_block(info: dict[str, Any]) -> str:
     version = str(info.get("version") or "")
-    url = str(info.get("download_url") or public_download_url(version, "flatpak"))
+    url = str(info.get("download_url") or public_download_url(version))
     asset = str(info.get("asset_name") or FLATPAK_ASSET)
     shortcut_url = str(info.get("shortcut_url") or SHORTCUT_DIRECT.format(version=version))
     return (
@@ -235,10 +238,7 @@ def flatpak_install_block(info: dict[str, Any]) -> str:
 
 
 def format_update_dialog_commands(info: dict[str, Any]) -> str:
-    channel = str(info.get("channel") or update_channel())
-    if channel == "flatpak":
-        return flatpak_install_block(info)
-    return NATIVE_INSTALL_HINT
+    return flatpak_install_block(info)
 
 
 def format_update_dialog_body(info: dict[str, Any]) -> str:
@@ -309,16 +309,11 @@ def _snippet(body: str | None) -> str:
     return text
 
 
-def _asset_name(channel: Channel, version: str) -> str:
-    return FLATPAK_ASSET
-
-
-def _asset_url(item: dict[str, Any], version: str, channel: Channel) -> str:
-    wanted = _asset_name(channel, version)
+def _asset_url(item: dict[str, Any], version: str) -> str:
     for asset in item.get("assets") or []:
         if not isinstance(asset, dict):
             continue
-        if asset.get("name") != wanted:
+        if asset.get("name") != FLATPAK_ASSET:
             continue
         url = str(asset.get("browser_download_url") or "").strip()
         if not url:
@@ -327,13 +322,11 @@ def _asset_url(item: dict[str, Any], version: str, channel: Channel) -> str:
             return _require_allowed_url(url, kind="download")
         except UpdateError:
             continue
-    return public_download_url(version, channel)
+    return public_download_url(version)
 
 
 def check_for_update(*, raise_on_error: bool = False) -> dict[str, Any] | None:
-    """Return latest newer Hub Réseau release for the active channel, or None."""
-    channel = update_channel()
-    public = FLATPAK_PUBLIC_RELEASES
+    """Return latest newer Hub Réseau release, or None."""
     payload: Any = None
     last_http: urllib.error.HTTPError | None = None
     for api in (FLATPAK_RELEASES_LATEST_API, FLATPAK_RELEASES_LIST_API):
@@ -342,7 +335,7 @@ def check_for_update(*, raise_on_error: bool = False) -> dict[str, Any] | None:
             break
         except urllib.error.HTTPError as exc:
             last_http = exc
-            log.info("update check skipped (HTTP %s, channel=%s, url=%s)", exc.code, channel, api)
+            log.info("update check skipped (HTTP %s, url=%s)", exc.code, api)
             if exc.code in _TRANSIENT_HTTP:
                 continue
             if raise_on_error:
@@ -351,10 +344,10 @@ def check_for_update(*, raise_on_error: bool = False) -> dict[str, Any] | None:
         except UpdateError:
             if raise_on_error:
                 raise
-            log.info("update check skipped (url refusée, channel=%s)", channel)
+            log.info("update check skipped (url refusée)")
             return None
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError, ValueError) as exc:
-            log.info("update check skipped (%s, channel=%s)", exc, channel)
+            log.info("update check skipped (%s)", exc)
             if raise_on_error:
                 raise UpdateError(str(exc)) from exc
             return None
@@ -391,7 +384,7 @@ def check_for_update(*, raise_on_error: bool = False) -> dict[str, Any] | None:
         if parsed is None or parsed <= best_tuple:
             continue
         # Prefer releases that actually ship the expected asset.
-        url = _asset_url(item, version, channel)
+        url = _asset_url(item, version)
         try:
             url = _require_allowed_url(url, kind="download")
         except UpdateError:
@@ -405,10 +398,9 @@ def check_for_update(*, raise_on_error: bool = False) -> dict[str, Any] | None:
             "tag": tag or f"{TAG_PREFIX}{version}",
             "name": name,
             "notes": _snippet(str(item.get("body") or "")),
-            "html_url": str(item.get("html_url") or public),
+            "html_url": str(item.get("html_url") or FLATPAK_PUBLIC_RELEASES),
             "download_url": url,
-            "channel": channel,
-            "asset_name": _asset_name(channel, version),
+            "asset_name": FLATPAK_ASSET,
         }
 
     return best
@@ -472,25 +464,14 @@ def install_flatpak_bundle(path: Path) -> None:
     raise UpdateError(err)
 
 
-def install_bundle(path: Path, channel: Channel | None = None) -> None:
-    ch = channel or update_channel()
-    if ch != "flatpak":
-        raise UpdateError(NATIVE_INSTALL_HINT)
-    install_flatpak_bundle(path)
-
-
 def apply_update(info: dict[str, Any]) -> Path:
     url = _require_allowed_url(str(info.get("download_url") or ""), kind="download")
-    channel: Channel = "flatpak"
-    raw_ch = str(info.get("channel") or update_channel())
-    if raw_ch in ("flatpak", "native"):
-        channel = raw_ch  # type: ignore[assignment]
     version = str(info.get("version") or "").strip()
     if parse_semver(version) is None:
         raise UpdateError("Version de mise à jour invalide")
-    dest = updates_dir() / _asset_name(channel, version)
+    dest = updates_dir() / FLATPAK_ASSET
     bundle = download_bundle(url, dest=dest)
-    install_bundle(bundle, channel=channel)
+    install_flatpak_bundle(bundle)
     return bundle
 
 
@@ -527,8 +508,6 @@ def write_check_report_script(
     """Terminal script that shows the update-check result (and optional install)."""
     script = updates_dir() / "run-check.sh"
     current = local_version()
-    channel = update_channel()
-    canal = "Flatpak" if channel == "flatpak" else "natif"
     lines = [
         "#!/usr/bin/env bash",
         "set -euo pipefail",
@@ -537,7 +516,7 @@ def write_check_report_script(
         'echo "=========================================="',
         "echo",
         f'echo "Version locale : {current}"',
-        f'echo "Canal         : {canal}"',
+        'echo "Canal         : Flatpak"',
         "echo",
     ]
     if error:
@@ -590,31 +569,12 @@ def write_check_report_script(
 
 def write_update_script(info: dict[str, Any]) -> Path:
     """Write a visible bash updater that downloads, installs, then relaunches."""
-    channel: Channel = "flatpak"
-    raw_ch = str(info.get("channel") or update_channel())
-    if raw_ch in ("flatpak", "native"):
-        channel = raw_ch  # type: ignore[assignment]
     version = str(info.get("version") or "?").strip() or "?"
     script = updates_dir() / "run-update.sh"
-    if channel != "flatpak":
-        body = f"""#!/usr/bin/env bash
-set -euo pipefail
-echo "=========================================="
-echo " Hub Réseau — installation native"
-echo "=========================================="
-echo
-echo "{NATIVE_INSTALL_HINT}"
-echo
-echo "Relancez ensuite : hub-reseau"
-"""
-        script.write_text(body, encoding="utf-8")
-        script.chmod(0o755)
-        return script
-
     url = _require_allowed_url(str(info.get("download_url") or "").strip(), kind="download")
     if parse_semver(version) is None:
         raise UpdateError("Version de mise à jour invalide")
-    dest = updates_dir() / _asset_name(channel, version)
+    dest = updates_dir() / FLATPAK_ASSET
     shortcut_dest = updates_dir() / SHORTCUT_ASSET
     download = _shell_download_cmd(url, dest)
     shortcut_url = SHORTCUT_DIRECT.format(version=version)
