@@ -1,7 +1,7 @@
 <!-- lang:fr -->
 # Mentions légales — Hub Réseau
 
-**Copyright © 2026 Mr-Aurevo-X.**
+**Copyright © 2026 Mr-Aurevo.**
 
 Le code source est un logiciel libre sous licence [GPL-3.0-or-later](LICENSE) (résumé non officiel : [LICENSE.fr.md](LICENSE.fr.md)). Noms et logos : [TRADEMARK.md](TRADEMARK.md). Textes complets : [TERMS.md](TERMS.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -16,7 +16,7 @@ Le code source est un logiciel libre sous licence [GPL-3.0-or-later](LICENSE) (r
 
 ## Vie privée (RGPD)
 
-Mr-Aurevo-X **ne collecte aucune donnée personnelle**. Pas de compte, pas de télémétrie, pas de publicité, pas de revente.
+Mr-Aurevo **ne collecte aucune donnée personnelle**. Pas de compte, pas de télémétrie, pas de publicité, pas de revente.
 
 - Stockage local : `~/.config/Mr-Aurevo-X/hubs/reseau/` (préférences, parc, dernier scan).
 - **Vérif. versions au démarrage** (Préférences, **désactivée par défaut**, à activer soi-même ; sans elle, aucun appel réseau au démarrage) : GET `api.github.com/repos/Mr-Aurevo-X/Hub-Reseau-Linux/releases` (lecture seule). GitHub peut voir IP / User-Agent selon **sa** politique.
@@ -34,7 +34,7 @@ Contact : dépôt `Mr-Aurevo-X/Hub-Reseau-Linux`.
 <!-- lang:en -->
 # Legal notice — Hub Réseau
 
-**Copyright © 2026 Mr-Aurevo-X.**
+**Copyright © 2026 Mr-Aurevo.**
 
 Source code is free software under [GPL-3.0-or-later](LICENSE). Names and logos: [TRADEMARK.md](TRADEMARK.md). Full texts: [TERMS.md](TERMS.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
@@ -49,7 +49,7 @@ Source code is free software under [GPL-3.0-or-later](LICENSE). Names and logos:
 
 ## Privacy (GDPR)
 
-Mr-Aurevo-X **collects no personal data**. No account, no telemetry, no ads, no resale.
+Mr-Aurevo **collects no personal data**. No account, no telemetry, no ads, no resale.
 
 - Local storage: `~/.config/Mr-Aurevo-X/hubs/reseau/` (preferences, fleet, last scan)
 - **Startup version check** (Preferences, **off by default**, opt-in; without it, no network call on startup): GET `api.github.com/repos/Mr-Aurevo-X/Hub-Reseau-Linux/releases` (read-only). GitHub may see IP / User-Agent under **its** policy.

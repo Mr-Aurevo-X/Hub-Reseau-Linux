@@ -1,6 +1,6 @@
 # Conditions d'utilisation — Hub Réseau
 
-Éditeur : Mr-Aurevo-X  
+Éditeur : Mr-Aurevo  
 Produit : **Hub Réseau**  
 Licence : GNU GPL-3.0-or-later
 
@@ -10,7 +10,7 @@ Hub Réseau est une application de bureau Linux (GTK 4 / libadwaita). **Local-fi
 
 ## 2. Licence
 
-Logiciel libre sous GNU GPL-3.0-or-later. Conservez les mentions de copyright et le texte de licence. Les noms « Hub Réseau » et « Mr-Aurevo-X » et les icônes relèvent de TRADEMARK.md. Texte complet : TERMS.md (dépôt Hub-Reseau-Linux).
+Logiciel libre sous GNU GPL-3.0-or-later. Conservez les mentions de copyright et le texte de licence. Les noms « Hub Réseau » et « Mr-Aurevo » et les icônes relèvent de TRADEMARK.md. Texte complet : TERMS.md (dépôt Hub-Reseau-Linux).
 
 ## 3. Aucune installation automatique
 

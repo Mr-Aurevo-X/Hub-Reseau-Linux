@@ -1,11 +1,11 @@
 # Vie privée / RGPD — Hub Réseau
 
-Éditeur : Mr-Aurevo-X  
+Éditeur : Mr-Aurevo  
 Produit : Hub Réseau
 
 ## Collecte par l'éditeur
 
-Aucune. Pas de télémétrie, pas de compte, pas de tracker. Mr-Aurevo-X ne reçoit aucune donnée personnelle via cette application.
+Aucune. Pas de télémétrie, pas de compte, pas de tracker. Mr-Aurevo ne reçoit aucune donnée personnelle via cette application.
 
 ## Données locales
 
